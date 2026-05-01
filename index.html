@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estate Solutions — Cleanouts & Cash Offers</title>
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #1a2b45;
+      --navy-l: #243858;
+      --gold:   #c9a84c;
+      --gold-l: #e0be7a;
+      --cream:  #f9f5ee;
+      --warm:   #f4ede0;
+      --text:   #2d2d2d;
+      --muted:  #6b7280;
+      --white:  #ffffff;
+      --radius: 10px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.10);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Georgia', serif;
+      line-height: 1.25;
+      color: var(--navy);
+    }
+
+    p { margin-bottom: 1rem; }
+    p:last-child { margin-bottom: 0; }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section { padding: 96px 0; }
+    .section-alt { background: var(--cream); }
+    .section-warm { background: var(--warm); }
+    .section-dark { background: var(--navy); color: var(--white); }
+    .section-dark h2, .section-dark h3, .section-dark h4 { color: var(--white); }
+
+    .section-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 56px;
+    }
+
+    .section-dark .section-sub { color: #b0bec5; }
+
+    /* ─── Buttons ───────────────────────────────────────────────── */
+    .btn {
+      display: inline-block;
+      padding: 15px 34px;
+      border-radius: 6px;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+    .btn-primary:hover {
+      background: var(--gold-l);
+      border-color: var(--gold-l);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(201,168,76,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,0.6);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+    .btn-navy:hover {
+      background: var(--navy-l);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    /* ─── Nav ───────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(26, 43, 69, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--gold);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-logo-icon svg { width: 20px; height: 20px; fill: var(--navy); }
+
+    .nav-logo-text {
+      font-family: 'Georgia', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .nav-logo-text span {
+      display: block;
+      font-size: 0.65rem;
+      font-family: 'Arial', sans-serif;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy) !important;
+      background: var(--gold);
+      padding: 9px 22px;
+      border-radius: 5px;
+      transition: all 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold-l) !important;
+      color: var(--navy) !important;
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ─── Hero ──────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, #0e1e35 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 68px;
+    }
+
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(201,168,76,0.07) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(201,168,76,0.05) 0%, transparent 40%),
+        linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.3) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      padding: 80px 0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 100px;
+      padding: 6px 16px;
+      margin-bottom: 28px;
+    }
+
+    .hero-badge-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero-badge span {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      color: var(--white);
+      margin-bottom: 24px;
+      line-height: 1.15;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 16px;
+      max-width: 580px;
+    }
+
+    .hero-note {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 44px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 64px;
+      padding-top: 48px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      flex-wrap: wrap;
+    }
+
+    .hero-stat-num {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .hero-stat-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── Who We Serve ──────────────────────────────────────────── */
+    .serve-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .serve-tab {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 100px;
+      border: 2px solid #ddd;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .serve-tab.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    .serve-panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .serve-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .serve-icon-wrap {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-l) 100%);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(201,168,76,0.3);
+    }
+
+    .serve-icon-wrap svg { width: 30px; height: 30px; fill: var(--navy); }
+
+    .serve-panel h3 { font-size: 1.6rem; margin-bottom: 16px; }
+
+    .serve-panel p { color: #444; font-size: 1rem; }
+
+    .serve-tagline {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-top: 20px;
+      display: block;
+    }
+
+    .serve-visual {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-l) 100%);
+      border-radius: 16px;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .serve-visual-inner {
+      text-align: center;
+      color: var(--white);
+      padding: 32px;
+    }
+
+    .serve-visual svg { width: 64px; height: 64px; fill: rgba(201,168,76,0.6); margin-bottom: 16px; }
+    .serve-visual p { color: rgba(255,255,255,0.5); font-size: 0.9rem; }
+
+    /* ─── Services ──────────────────────────────────────────────── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid #e8e3da;
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-l));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+      transform-origin: left;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-card-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--cream);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .service-card-icon svg { width: 24px; height: 24px; fill: var(--navy); }
+
+    .service-card h3 { font-size: 1.05rem; margin-bottom: 10px; }
+    .service-card p { font-size: 0.92rem; color: #555; }
+
+    .service-card-featured {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-l) 100%);
+      border-color: transparent;
+      color: var(--white);
+    }
+
+    .service-card-featured h3, .service-card-featured p { color: var(--white); }
+    .service-card-featured p { color: rgba(255,255,255,0.7); }
+    .service-card-featured .service-card-icon { background: rgba(255,255,255,0.1); }
+    .service-card-featured .service-card-icon svg { fill: var(--gold); }
+    .service-card-featured::before { display: none; }
+
+    /* ─── Why Choose Us ─────────────────────────────────────────── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .why-icon {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      background: rgba(201,168,76,0.12);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .why-icon svg { width: 22px; height: 22px; fill: var(--gold); }
+
+    .why-item h4 { font-size: 1rem; margin-bottom: 6px; color: var(--white); }
+    .why-item p { font-size: 0.9rem; color: rgba(255,255,255,0.6); }
+
+    .why-cta-box {
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: var(--radius);
+      padding: 32px;
+      text-align: center;
+      margin-top: 56px;
+    }
+
+    .why-cta-box p { color: rgba(255,255,255,0.7); margin-bottom: 24px; }
+
+    /* ─── Process ───────────────────────────────────────────────── */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-l));
+      z-index: 0;
+    }
+
+    .process-step {
+      text-align: center;
+      padding: 0 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .process-step-num {
+      width: 72px;
+      height: 72px;
+      background: var(--white);
+      border: 3px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Georgia', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 auto 20px;
+      box-shadow: 0 0 0 6px var(--cream);
+    }
+
+    .process-step h4 { font-size: 0.95rem; margin-bottom: 8px; }
+    .process-step p { font-size: 0.83rem; color: var(--muted); }
+
+    /* ─── Testimonials ──────────────────────────────────────────── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid #f0ece4;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 16px;
+    }
+
+    .testimonial-stars svg { width: 16px; height: 16px; fill: var(--gold); }
+
+    .testimonial-card blockquote {
+      font-size: 0.93rem;
+      color: #444;
+      line-height: 1.7;
+      font-style: italic;
+      flex: 1;
+      margin-bottom: 24px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-l));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .testimonial-name {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: block;
+    }
+
+    .testimonial-role {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ─── CTA Final ─────────────────────────────────────────────── */
+    #cta-final {
+      background: linear-gradient(135deg, #0e1e35 0%, var(--navy) 60%, #1e3a5f 100%);
+      text-align: center;
+      padding: 120px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #cta-final::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 60%);
+    }
+
+    .cta-final-content { position: relative; z-index: 1; }
+
+    #cta-final h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    #cta-final p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.65);
+      max-width: 580px;
+      margin: 0 auto 40px;
+    }
+
+    .cta-final-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+    .cta-phone {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 40px;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .cta-phone svg { width: 18px; height: 18px; fill: var(--gold); }
+    .cta-phone a {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+
+    .cta-phone a:hover { color: var(--gold-l); }
+    .cta-note { font-family: 'Arial', sans-serif; font-size: 0.8rem; color: rgba(255,255,255,0.35); margin-top: 16px; }
+
+    /* ─── Footer ────────────────────────────────────────────────── */
+    footer {
+      background: #0b1825;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 32px 24px;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.8rem;
+    }
+
+    footer strong { color: rgba(255,255,255,0.6); }
+
+    /* ─── Divider ───────────────────────────────────────────────── */
+    .gold-divider {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-l));
+      border-radius: 2px;
+      margin-bottom: 32px;
+    }
+
+    /* ─── Responsive ────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 68px; left: 0; right: 0;
+        background: var(--navy);
+        padding: 24px;
+        gap: 20px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+      }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-steps { grid-template-columns: 1fr; gap: 32px; }
+      .process-steps::before { display: none; }
+      .process-step-num { box-shadow: none; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .serve-panel.active { grid-template-columns: 1fr; }
+      .serve-visual { height: 200px; }
+    }
+
+    @media (max-width: 600px) {
+      .section { padding: 64px 0; }
+      .services-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ NAV -->
+<nav>
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </div>
+      <div class="nav-logo-text">
+        Estate Solutions
+        <span>Cleanouts &amp; Cash Offers</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#serve">Who We Serve</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#cta-final" class="nav-cta">Free Consultation</a></li>
+    </ul>
+    <div class="nav-hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════ HERO -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        <span>Serving Families, Attorneys &amp; Realtors</span>
+      </div>
+      <h1 class="hero-title">
+        We Handle <em>Everything</em><br>So You Don't Have To.
+      </h1>
+      <p class="hero-sub">
+        From full estate cleanouts to cash offers on inherited homes — we're the one call that takes care of it all. Fast, compassionate, and completely stress-free.
+      </p>
+      <p class="hero-note">Call us or submit a request — we respond within 24 hours, often the same day.</p>
+      <div class="hero-btns">
+        <a href="#cta-final" class="btn btn-primary">Get a Free Consultation</a>
+        <a href="#services" class="btn btn-outline">See Our Services</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span class="hero-stat-num">500+</span>
+          <span class="hero-stat-label">Estates Handled</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">24hr</span>
+          <span class="hero-stat-label">Response Time</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">100%</span>
+          <span class="hero-stat-label">Licensed &amp; Insured</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">Any</span>
+          <span class="hero-stat-label">Condition Accepted</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ WHO WE SERVE -->
+<section id="serve" class="section section-alt">
+  <div class="container">
+    <span class="section-label">Who We Serve</span>
+    <h2 class="section-title">Built for the People<br>Who Need It Most</h2>
+    <p class="section-sub">Estate situations are rarely simple. We've built our services around the real people in the middle of them.</p>
+
+    <div class="serve-tabs">
+      <button class="serve-tab active" onclick="showPanel('families', this)">Families</button>
+      <button class="serve-tab" onclick="showPanel('attorneys', this)">Attorneys &amp; Fiduciaries</button>
+      <button class="serve-tab" onclick="showPanel('realtors', this)">Realtors</button>
+      <button class="serve-tab" onclick="showPanel('banks', this)">Banks &amp; Asset Managers</button>
+    </div>
+
+    <!-- Families -->
+    <div class="serve-panel active" id="panel-families">
+      <div>
+        <div class="serve-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        </div>
+        <h3>For Families</h3>
+        <p>You didn't plan for this moment. A loved one has passed, and now you're looking at a house full of a lifetime's worth of belongings — with no idea where to begin.</p>
+        <p>We've been there with hundreds of families. We treat every home with the same care and respect we'd want for our own. You tell us what to keep, donate, or clear — and we handle the rest. If you'd like a cash offer on the property itself, we can discuss that with no obligation.</p>
+        <span class="serve-tagline">You focus on your family. We'll take care of the house.</span>
+      </div>
+      <div class="serve-visual">
+        <div class="serve-visual-inner">
+          <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <p>A compassionate team<br>for your most difficult moment</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Attorneys -->
+    <div class="serve-panel" id="panel-attorneys">
+      <div>
+        <div class="serve-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        </div>
+        <h3>For Probate &amp; Estate Attorneys</h3>
+        <p>Your clients are counting on you to move the estate forward efficiently. The last thing you need is a vendor who creates more liability, more delays, or more headaches.</p>
+        <p>We work regularly with probate attorneys, fiduciaries, and trust administrators. We understand the legal sensitivity of these situations, document our work thoroughly, and operate with the discretion your clients expect.</p>
+        <span class="serve-tagline">A reliable vendor you can trust — and recommend.</span>
+      </div>
+      <div class="serve-visual">
+        <div class="serve-visual-inner">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+          <p>Documentation for probate,<br>trusts &amp; legal proceedings</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Realtors -->
+    <div class="serve-panel" id="panel-realtors">
+      <div>
+        <div class="serve-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.86.18-1.3C18 2.12 15.88 0 13.3 0c-1.48 0-2.79.73-3.58 1.86L12 4 9.28 1.86C8.49.73 7.18 0 5.7 0 3.12 0 1 2.12 1 4.7c0 .44.11.86.18 1.3H1c-1.1 0-1.99.9-1.99 2L-1 19c0 1.1.89 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/><path d="M4 8h16v11H4z" fill="none"/><path d="M12 9l1.5 3h3l-2.5 2 1 3L12 15.5 9 17l1-3-2.5-2h3z"/></svg>
+        </div>
+        <h3>For Realtors</h3>
+        <p>You've got a listing that just needs to be emptied. The family isn't local, the timeline is tight, and you don't have time to coordinate a dozen different vendors.</p>
+        <p>One call to us solves it. We clear the property completely — furniture, appliances, debris, everything — so you can get in, stage, and list. We work fast, we work clean, and we stay out of your way.</p>
+        <span class="serve-tagline">Your listing, ready when you need it.</span>
+      </div>
+      <div class="serve-visual">
+        <div class="serve-visual-inner">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+          <p>Properties cleared fast<br>so you can list and sell</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Banks -->
+    <div class="serve-panel" id="panel-banks">
+      <div>
+        <div class="serve-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M11.5 2C6.81 2 3 5.81 3 10.5S6.81 19 11.5 19h.5v3c4.86-2.34 8-7 8-11.5C20 5.81 16.19 2 11.5 2zm1 14.5h-2v-2h2v2zm0-4h-2c0-3.25 3-3 3-5 0-1.1-.9-2-2-2s-2 .9-2 2h-2c0-2.21 1.79-4 4-4s4 1.79 4 4c0 2.5-3 2.75-3 5z"/></svg>
+        </div>
+        <h3>For Banks &amp; Asset Managers</h3>
+        <p>REO properties and abandoned homes require a different kind of vendor — one who can assess quickly, work safely, and turn a distressed property into a clean, marketable asset.</p>
+        <p>We handle the full scope: debris removal, property securing, hazardous item disposal coordination, and complete cleanout documentation — whether you have one property or an ongoing portfolio.</p>
+        <span class="serve-tagline">Reliable. Documented. Done right.</span>
+      </div>
+      <div class="serve-visual">
+        <div class="serve-visual-inner">
+          <svg viewBox="0 0 24 24"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zm-8 12h19v-3H2v3zm14-12v7h3v-7h-3zM11.5 1L2 6v2h19V6l-9.5-5z"/></svg>
+          <p>REO &amp; abandoned properties<br>cleared and documented</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ SERVICES -->
+<section id="services" class="section">
+  <div class="container">
+    <span class="section-label">Our Services</span>
+    <h2 class="section-title">Everything the Estate Needs.<br>Under One Roof.</h2>
+    <p class="section-sub">You never have to stitch together multiple vendors or explain your situation twice.</p>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        </div>
+        <h3>Estate Cleanouts</h3>
+        <p>Full-property cleanouts for homes of any size. We sort, remove, and dispose of household contents — furniture, clothing, appliances, and personal items — carefully and methodically.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        </div>
+        <h3>Probate Home Cleanouts</h3>
+        <p>We step in quickly, coordinate with attorneys or administrators, and clear the property in a way that protects everyone involved. Thorough documentation included.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        </div>
+        <h3>Hoarder Home Cleanouts</h3>
+        <p>Our team approaches every hoarder cleanout with zero judgment and full professionalism. We work safely, efficiently, and respectfully — no matter the condition of the home.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zm-8 12h19v-3H2v3zm14-12v7h3v-7h-3zM11.5 1L2 6v2h19V6l-9.5-5z"/></svg>
+        </div>
+        <h3>REO &amp; Abandoned Property Cleanouts</h3>
+        <p>We assess, document, and clear properties that have been sitting vacant — securing them for resale or transfer with the documentation lenders and servicers need.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+        </div>
+        <h3>Junk Removal &amp; Property Clearing</h3>
+        <p>Need just part of the house cleared? Garage only? Outbuildings? Overgrown lot? We handle targeted cleanups too — no job is too specific or too big.</p>
+      </div>
+
+      <div class="service-card service-card-featured">
+        <div class="service-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+        </div>
+        <h3>Cash Offers for Estates &amp; Distressed Properties</h3>
+        <p>Inherited a home? Navigating probate? Want to sell without listing? We make fair, no-obligation cash offers — any condition, no repairs, no commissions. We are direct buyers, not a brokerage.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ WHY CHOOSE US -->
+<section id="why" class="section section-dark">
+  <div class="container">
+    <span class="section-label">Why Choose Us</span>
+    <h2 class="section-title">What Makes Us Different</h2>
+    <p class="section-sub">A lot of companies can haul away furniture. Very few can do what we do — walk into one of the most difficult moments of a family's life and make it genuinely easier.</p>
+
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+        <div>
+          <h4>Compassion First</h4>
+          <p>We've worked in hundreds of homes after a loss. Every member of our team is trained to treat your family, your belongings, and your situation with genuine care.</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 2.05v2.02c3.95.49 7 3.85 7 7.93 0 3.21-1.81 6-4.72 7.28L13 17v5l5-3-1.22-1.22C19.91 16.07 22 12.76 22 12c0-5.18-3.95-9.45-9-9.95zM11 2.05C5.95 2.55 2 6.82 2 12c0 3.76 2.09 7.07 5.22 8.78L6 22l5 3v-5l-2.28 2.28C6.81 21 5 18.21 5 15c0-4.08 3.05-7.44 7-7.93V2.05z"/></svg>
+        </div>
+        <div>
+          <h4>Speed That Matters</h4>
+          <p>Probate courts don't wait. Listing timelines don't wait. We move quickly from first contact to final walkthrough — often starting within days of your first call.</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+        </div>
+        <div>
+          <h4>Discretion You Can Count On</h4>
+          <p>Neighbors don't need to know what's happening. We arrive professionally, work efficiently, and keep your situation completely private.</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.86.18-1.3C18 2.12 15.88 0 13.3 0c-1.48 0-2.79.73-3.58 1.86L12 4 9.28 1.86C8.49.73 7.18 0 5.7 0 3.12 0 1 2.12 1 4.7c0 .44.11.86.18 1.3H1c-1.1 0-2 .9-2 2L-1 19c0 1.1.89 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg>
+        </div>
+        <div>
+          <h4>One Call. Everything Handled.</h4>
+          <p>Cleanout, junk removal, donation coordination, property purchase — you don't call five different companies and explain your situation five different times.</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        </div>
+        <div>
+          <h4>Experienced With Complex Situations</h4>
+          <p>Probate. Trusts. Contested estates. Hoarder conditions. We've navigated complicated situations before and know how to keep things moving without adding stress.</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        </div>
+        <div>
+          <h4>Fully Licensed, Insured &amp; Professional</h4>
+          <p>You're inviting us into a home that matters. Our team is background-checked, fully insured, and carries all required licensing for waste removal and property clearing.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-cta-box">
+      <h3 style="color:var(--gold); margin-bottom:12px;">Ready to talk?</h3>
+      <p>No pressure, no obligation — just a conversation about how we can help you move forward.</p>
+      <a href="#cta-final" class="btn btn-primary">Get a Free Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ PROCESS -->
+<section id="process" class="section section-alt">
+  <div class="container">
+    <span class="section-label">How It Works</span>
+    <h2 class="section-title">Simple. Clear. No Surprises.</h2>
+    <p class="section-sub" style="margin-bottom:80px;">From your first call to the final walkthrough — here's exactly what to expect.</p>
+
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="process-step-num">1</div>
+        <h4>Free Consultation</h4>
+        <p>Call us or submit a request. We'll ask a few questions about the property and your situation — no pressure, no sales pitch.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">2</div>
+        <h4>On-Site Assessment</h4>
+        <p>We visit the property at your convenience, walk through the home, and assess the scope of work. Cash offer discussed if interested.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">3</div>
+        <h4>Clear Proposal</h4>
+        <p>You receive a written proposal with transparent pricing and a realistic timeline. No hidden fees. No obligation to proceed.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">4</div>
+        <h4>We Get to Work</h4>
+        <p>Our team sorts, removes, donates, and clears according to your instructions. We keep you updated throughout the process.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">5</div>
+        <h4>Final Walkthrough</h4>
+        <p>We walk through the completed property with you and provide all documentation needed for probate, legal, or lender purposes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ TESTIMONIALS -->
+<section id="testimonials" class="section section-warm">
+  <div class="container">
+    <span class="section-label">Client Reviews</span>
+    <h2 class="section-title">What Our Clients Say</h2>
+    <p class="section-sub">Real stories from families, attorneys, realtors, and asset managers we've helped.</p>
+
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <blockquote>"After my mother passed, we had a house full of 40 years of belongings and no idea how to handle it. The team was incredible — patient, kind, and incredibly efficient. They had the entire house cleared in two days and even helped us identify items we wanted to keep. I honestly don't know what we would have done without them."</blockquote>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SR</div>
+          <div>
+            <span class="testimonial-name">Sandra R.</span>
+            <span class="testimonial-role">Daughter of deceased — Probate estate cleanout</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <blockquote>"I refer clients to these guys constantly. As a probate attorney, I need vendors who understand the legal sensitivity of these situations and who won't create more problems than they solve. They're professional, thorough, and my clients always thank me for the referral."</blockquote>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JT</div>
+          <div>
+            <span class="testimonial-name">James T.</span>
+            <span class="testimonial-role">Estate &amp; Probate Attorney</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <blockquote>"I had an REO property sitting vacant for months. I called, they came out the next day, and within a week the property was fully cleared, documented, and ready for market. This is exactly the kind of vendor you want in your network."</blockquote>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MD</div>
+          <div>
+            <span class="testimonial-name">Michelle D.</span>
+            <span class="testimonial-role">Asset Manager</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <blockquote>"I didn't even know where to start. The house was in rough shape and I didn't want to deal with listing it or repairs. They came out, gave me a fair cash offer, and we closed in less than three weeks. No agents, no showings, no stress."</blockquote>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">KL</div>
+          <div>
+            <span class="testimonial-name">Kevin L.</span>
+            <span class="testimonial-role">Inherited property seller</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <blockquote>"We've used them on three listings now. They show up when they say they will, the house is spotless when they leave, and they always work around our timeline. That's rare, and I genuinely appreciate it."</blockquote>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">CM</div>
+          <div>
+            <span class="testimonial-name">Carla M.</span>
+            <span class="testimonial-role">Licensed Realtor</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card" style="background: linear-gradient(135deg, var(--navy), var(--navy-l)); border-color: transparent; justify-content: center; align-items: center; text-align: center; gap:0;">
+        <div style="color: var(--gold); font-size: 3rem; font-weight: 700; font-family: Georgia, serif; margin-bottom: 8px;">500+</div>
+        <div style="color: var(--white); font-family: Arial, sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 16px;">Estates Served</div>
+        <div style="width: 40px; height: 2px; background: var(--gold); margin: 0 auto 16px;"></div>
+        <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem; font-style: italic;">"Trusted by families, attorneys, realtors, and financial institutions across the region."</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ FINAL CTA -->
+<section id="cta-final">
+  <div class="container cta-final-content">
+    <span class="section-label" style="justify-content:center; display:flex;">Take the First Step</span>
+    <h2>You Don't Have to Figure<br>This Out Alone.</h2>
+    <p>Whatever brought you here — a loss, a legal process, a property that needs to be cleared — this is exactly what we do. Every day. For people just like you.</p>
+    <div class="cta-final-btns">
+      <a href="tel:+10000000000" class="btn btn-primary">Call Us Now</a>
+      <a href="#serve" class="btn btn-outline">Learn More</a>
+    </div>
+    <div class="cta-phone">
+      <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      <a href="tel:+10000000000">(000) 000-0000</a>
+    </div>
+    <p class="cta-note">We respond within 24 hours — often the same day. Licensed &amp; Insured. Serving [Your Region].</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ FOOTER -->
+<footer>
+  <div class="container">
+    <strong>Estate Solutions</strong> — Cleanouts &amp; Cash Offers<br>
+    <span style="margin-top:8px; display:block;">Licensed &bull; Insured &bull; Background-Checked Team &bull; Serving Families, Attorneys &amp; Realtors</span>
+    <span style="margin-top:8px; display:block;">&copy; 2026 Estate Solutions. All rights reserved. We are direct buyers, not a licensed real estate brokerage.</span>
+  </div>
+</footer>
+
+<script>
+  // ── Nav hamburger
+  function toggleNav() {
+    const links = document.getElementById('navLinks');
+    links.classList.toggle('open');
+  }
+
+  // Close nav when a link is clicked on mobile
+  document.querySelectorAll('#navLinks a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // ── Who We Serve tabs
+  function showPanel(id, btn) {
+    document.querySelectorAll('.serve-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.serve-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // ── Scroll-based nav shadow
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 20 ? '0 2px 20px rgba(0,0,0,0.3)' : 'none';
+  });
+
+  // ── Animate elements on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .why-item, .process-step, .testimonial-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
